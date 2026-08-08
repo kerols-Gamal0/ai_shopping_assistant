@@ -42,14 +42,16 @@ class ProductsWidget extends StatelessWidget {
                 ScaffoldMessenger.of(context).showSnackBar(
                   SnackBar(
                     content: Text(
-                      result.data ? "Added to favourites" : "Removed from favourites",
+                      result.data
+                          ? "Added to favourites"
+                          : "Removed from favourites",
                     ),
                   ),
                 );
               case Error<bool>():
-                ScaffoldMessenger.of(context).showSnackBar(
-                  SnackBar(content: Text(result.messageError)),
-                );
+                ScaffoldMessenger.of(
+                  context,
+                ).showSnackBar(SnackBar(content: Text(result.messageError)));
             }
           },
         );

@@ -11,7 +11,12 @@ class LoadingMoreWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     return Padding(
       padding: const EdgeInsets.all(AppSpacing.x2),
-      child: Center(child: Lottie.asset(AppAssets.loadingLottie, height: context.height * 0.15)),
+      child: Center(
+        child: Lottie.asset(
+          AppAssets.loadingLottie,
+          height: context.height * 0.15,
+        ),
+      ),
     );
   }
 }

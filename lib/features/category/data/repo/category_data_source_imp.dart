@@ -12,10 +12,10 @@ class CategoryDataSourceImp implements CategoryDataSourceInterface {
 
   @override
   Future<List<ProductItemDto>> getProductsByCategory(
-      String categoryName, {
-        int skip = 0,
-        int limit = 6,
-      }) async {
+    String categoryName, {
+    int skip = 0,
+    int limit = 6,
+  }) async {
     final response = await dio.get(
       ApiConstants.productByCategory(categoryName),
       queryParameters: {'skip': skip, 'limit': limit},

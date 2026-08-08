@@ -18,7 +18,9 @@ class StartSearchWidget extends StatelessWidget {
           verticalSpace(AppSpacing.x1),
           Text(
             AppStrings.startTypingToSearchProducts,
-            style: TextStyle(color: context.colors.onSurfaceVariant.withValues(alpha: 0.6)),
+            style: TextStyle(
+              color: context.colors.onSurfaceVariant.withValues(alpha: 0.6),
+            ),
           ),
         ],
       ),

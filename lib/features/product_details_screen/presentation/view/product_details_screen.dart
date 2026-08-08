@@ -39,7 +39,6 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
               serviceLocator<ProductDetailsCubit>()
                 ..intent(FetchProductDetails(widget.productId)),
         ),
-        BlocProvider(create: (_) => serviceLocator<CartCubit>()),
       ],
       child: Builder(
         builder: (context) {
@@ -55,18 +54,22 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
               }
             },
             child: Scaffold(
+              // تجنب الـ Overflow مع الكيبورد
               resizeToAvoidBottomInset: true,
               body: SafeArea(
                 child: Stack(
                   children: [
+                    // تم استخدام LayoutBuilder / CustomScrollView لحل مشكلة المساحات والأوفر فلو
                     Positioned.fill(
                       child: SingleChildScrollView(
                         physics: const BouncingScrollPhysics(),
                         padding: EdgeInsets.only(
                           left: AppSpacing.x2,
                           right: AppSpacing.x2,
-                          top: 50,
-                          bottom: AppSpacing.x4,
+                          top:
+                              50, // مساحة علوية عشان زرار الرجوع ما يغطيش على أول السلايدر
+                          bottom:
+                              AppSpacing.x4, // مساحة سفيلة عشان الزرار اللي تحت
                         ),
                         child: BlocBuilder<ProductDetailsCubit, ProductDetailsState>(
                           builder: (context, state) {
@@ -109,7 +112,7 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
                                         isFav: () async {
                                           final result = await context
                                               .read<ProductSliderCubit>()
-                                              .toggleFavorite(product.id);
+                                              .toggleFavorite(product);
                                           if (!context.mounted) return;
                                           switch (result) {
                                             case Success<bool>():
@@ -177,6 +180,7 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
                         ),
                       ),
                     ),
+                    // زرار Back في مكان ثابت ومفهوش مشكلة
                     Positioned(
                       top: 10,
                       left: 10,

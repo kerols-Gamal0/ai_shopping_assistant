@@ -15,7 +15,7 @@ class FavouriteCubit extends Cubit<BaseState<List<ProductItemEntity>>> {
   final FavouriteStatusService _favouriteStatusService;
 
   FavouriteCubit(this._getFavouritesUseCase, this._favouriteStatusService)
-      : super(const BaseInitialState());
+    : super(const BaseInitialState());
 
   void fetchFavourites() async {
     emit(const BaseLoadingState());
@@ -41,7 +41,10 @@ class FavouriteCubit extends Cubit<BaseState<List<ProductItemEntity>>> {
           false, // removed from favourites
         );
         if (serviceLocator.isRegistered<CategoryCubit>()) {
-          serviceLocator<CategoryCubit>().updateFavoriteStatus(productId, false);
+          serviceLocator<CategoryCubit>().updateFavoriteStatus(
+            productId,
+            false,
+          );
         }
       case Error<bool>():
         break;
@@ -63,8 +66,9 @@ class FavouriteCubit extends Cubit<BaseState<List<ProductItemEntity>>> {
   void removeFavouriteItem(int productId) {
     final currentState = state;
     if (currentState is BaseSuccessState<List<ProductItemEntity>>) {
-      final updatedItems =
-      currentState.data.where((p) => p.id != productId).toList();
+      final updatedItems = currentState.data
+          .where((p) => p.id != productId)
+          .toList();
       emit(BaseSuccessState(data: updatedItems));
     }
   }

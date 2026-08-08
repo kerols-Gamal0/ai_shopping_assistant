@@ -20,7 +20,6 @@ class HelloBtnsSection extends StatelessWidget {
           PrimaryBtn(
             onPressed: () {
               context.read<HelloCubit>().intent(MarkHelloAsVisited());
-              context.read<HelloCubit>().intent(HasVisitedHello());
               Navigator.pushReplacementNamed(context, AppRoutes.registerRoute);
             },
             child: const Text(AppStrings.signUp),
@@ -29,8 +28,6 @@ class HelloBtnsSection extends StatelessWidget {
           SecondaryBtn(
             onPressed: () {
               context.read<HelloCubit>().intent(MarkHelloAsVisited());
-              context.read<HelloCubit>().intent(HasVisitedHello());
-
               Navigator.pushReplacementNamed(context, AppRoutes.loginRoute);
             },
             child: const Text(AppStrings.login),

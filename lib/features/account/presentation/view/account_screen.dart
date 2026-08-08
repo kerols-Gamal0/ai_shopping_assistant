@@ -5,8 +5,11 @@ import 'package:shopping_app/core/common/base_state/base_state_builder.dart';
 import 'package:shopping_app/core/common/widgets/app_btns.dart';
 import 'package:shopping_app/core/constants/app_spacing.dart';
 import 'package:shopping_app/core/constants/app_strings.dart';
+import 'package:shopping_app/core/di/service_locator.dart';
+import 'package:shopping_app/core/routing/app_routes.dart';
 import 'package:shopping_app/core/theme/app_colors.dart';
 import 'package:shopping_app/features/account/domain/entities/user_entity.dart';
+import 'package:shopping_app/features/auth/domain/usecase/delete_token_usecase.dart';
 import 'package:shopping_app/features/account/presentation/view/widgets/account_loading_shimmer_widget.dart';
 import 'package:shopping_app/features/account/presentation/view/widgets/account_success_section_widget.dart';
 import 'package:shopping_app/features/account/presentation/view_model/account_cubit.dart';
@@ -80,6 +83,15 @@ class _AccountScreenState extends State<AccountScreen> {
             onSuccess: (data) => AccountSuccessSection(
               cubit: cubit,
               data: data,
+              onLogout: () async {
+                await serviceLocator<DeleteTokenUseCase>().invoke();
+                if (!context.mounted) return;
+                Navigator.pushNamedAndRemoveUntil(
+                  context,
+                  AppRoutes.launcherRoute,
+                  (_) => false,
+                );
+              },
               nameController: nameController,
               emailController: emailController,
               phoneController: phoneController,

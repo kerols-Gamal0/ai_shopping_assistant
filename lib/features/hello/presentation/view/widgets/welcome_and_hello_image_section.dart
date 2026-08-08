@@ -13,11 +13,21 @@ class WelcomeAndHelloImageSection extends StatelessWidget {
         children: [
           Expanded(
             flex: 3,
-            child: Image.asset(AppAssets.helloImage, fit: BoxFit.contain),
+            child: Image.asset(
+              AppAssets.helloImage,
+              fit: BoxFit.contain,
+              errorBuilder: (_, _, _) =>
+                  const Icon(Icons.shopping_bag_outlined, size: 120),
+            ),
           ),
           Expanded(
             flex: 2,
-            child: Lottie.asset(AppAssets.hiLottie, fit: BoxFit.contain),
+            child: Lottie.asset(
+              AppAssets.hiLottie,
+              fit: BoxFit.contain,
+              errorBuilder: (_, _, _) =>
+                  const Icon(Icons.waving_hand_outlined, size: 80),
+            ),
           ),
         ],
       ),

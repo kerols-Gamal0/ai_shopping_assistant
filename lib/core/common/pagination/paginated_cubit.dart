@@ -40,7 +40,8 @@ abstract class PaginatedCubit<T> extends Cubit<PaginationState<T>> {
   }
 
   void fetchNextPage() async {
-    if (state.isFirstLoading || state.isLoadingMore || state.hasReachedMax) return;
+    if (state.isFirstLoading || state.isLoadingMore || state.hasReachedMax)
+      return;
 
     emit(state.copyWith(isLoadingMore: true, clearError: true));
     try {

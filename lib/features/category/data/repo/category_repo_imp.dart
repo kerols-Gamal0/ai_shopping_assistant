@@ -14,10 +14,10 @@ class CategoryRepoImp implements CategoryRepoInterface {
 
   @override
   Future<ResultApi<List<ProductItemEntity>>> getProductsByCategory(
-      String categoryName, {
-        int skip = 0,
-        int limit = 6,
-      }) async {
+    String categoryName, {
+    int skip = 0,
+    int limit = 6,
+  }) async {
     try {
       final dtos = await dataSource.getProductsByCategory(
         categoryName,

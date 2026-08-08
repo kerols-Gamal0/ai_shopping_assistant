@@ -15,7 +15,9 @@ class SearchField extends StatelessWidget {
   Widget build(BuildContext context) {
     return TextFormField(
       controller: controller,
-      decoration: const InputDecoration(hintText:AppStrings.searchProductsHint ),
+      decoration: const InputDecoration(
+        hintText: AppStrings.searchProductsHint,
+      ),
       onChanged: onChanged,
     );
   }

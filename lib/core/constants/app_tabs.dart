@@ -33,7 +33,7 @@ class AppTabs {
     ),
     BlocProvider(
       create: (_) =>
-      serviceLocator<AccountCubit>()..doIntent(GetUserDataIntent()),
+          serviceLocator<AccountCubit>()..doIntent(GetUserDataIntent()),
       child: AccountScreen(),
     ),
   ];

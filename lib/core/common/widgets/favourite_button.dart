@@ -5,11 +5,7 @@ class FavouriteButton extends StatelessWidget {
   final bool isFavorite;
   final VoidCallback? onTap;
 
-  const FavouriteButton({
-    super.key,
-    required this.isFavorite,
-    this.onTap,
-  });
+  const FavouriteButton({super.key, required this.isFavorite, this.onTap});
 
   @override
   Widget build(BuildContext context) {

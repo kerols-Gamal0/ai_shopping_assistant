@@ -14,7 +14,11 @@ class FavouriteEmpty extends StatelessWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            const Icon(Icons.favorite_border, size: 80, color: AppColors.heading),
+            const Icon(
+              Icons.favorite_border,
+              size: 80,
+              color: AppColors.heading,
+            ),
             verticalSpace(AppSpacing.x2),
             Text(
               "There are no products in your\nfavourite list",

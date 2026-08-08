@@ -12,7 +12,7 @@ import 'package:shopping_app/features/home/domain/use_case/get_products_usecase.
 @lazySingleton
 class ProductsCubit extends PaginatedCubit<ProductItemEntity> {
   ProductsCubit(this._getProductsUseCase, this._favouriteStatusService)
-      : super(pageSize: ApiConstants.pageLimit);
+    : super(pageSize: ApiConstants.pageLimit);
 
   final GetProductsUseCase _getProductsUseCase;
   final FavouriteStatusService _favouriteStatusService;
@@ -23,9 +23,11 @@ class ProductsCubit extends PaginatedCubit<ProductItemEntity> {
     switch (result) {
       case Success<List<ProductItemEntity>>():
         final mapped = result.data
-            .map((product) => product.copyWith(
-          isFavorite: _favouriteStatusService.isFavourite(product.id),
-        ))
+            .map(
+              (product) => product.copyWith(
+                isFavorite: _favouriteStatusService.isFavourite(product.id),
+              ),
+            )
             .toList();
         return Success(mapped);
       case Error<List<ProductItemEntity>>():
@@ -42,7 +44,9 @@ class ProductsCubit extends PaginatedCubit<ProductItemEntity> {
         if (serviceLocator.isRegistered<FavouriteCubit>()) {
           final favouriteCubit = serviceLocator<FavouriteCubit>();
           if (result.data) {
-            final updatedProduct = state.items.firstWhere((p) => p.id == productId);
+            final updatedProduct = state.items.firstWhere(
+              (p) => p.id == productId,
+            );
             favouriteCubit.addFavouriteItem(updatedProduct);
           } else {
             favouriteCubit.removeFavouriteItem(productId);
@@ -50,7 +54,10 @@ class ProductsCubit extends PaginatedCubit<ProductItemEntity> {
         }
 
         if (serviceLocator.isRegistered<CategoryCubit>()) {
-          serviceLocator<CategoryCubit>().updateFavoriteStatus(productId, result.data);
+          serviceLocator<CategoryCubit>().updateFavoriteStatus(
+            productId,
+            result.data,
+          );
         }
       case Error<bool>():
         print("Toggle Favourite Error: ${result.messageError}");

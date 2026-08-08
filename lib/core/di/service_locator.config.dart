@@ -23,7 +23,31 @@ import '../../features/account/domain/use_cases/get_user_data_usecase.dart'
     as _i140;
 import '../../features/account/presentation/view_model/account_cubit.dart'
     as _i803;
+import '../../features/ai_assistant/data/repo/ai_assistant_repo_impl.dart'
+    as _i784;
+import '../../features/ai_assistant/domain/repo/ai_assistant_repo_interface.dart'
+    as _i754;
+import '../../features/ai_assistant/domain/use_case/get_ai_recommendations_use_case.dart'
+    as _i572;
 import '../../features/app_section/view_model/app_section_cubit.dart' as _i437;
+import '../../features/auth/data/repo/auth_data_source_imp.dart' as _i489;
+import '../../features/auth/data/repo/auth_local_data_source_imp.dart' as _i830;
+import '../../features/auth/data/repo/auth_repo_imp.dart' as _i39;
+import '../../features/auth/domain/repo/auth_local_data_source_interface.dart'
+    as _i570;
+import '../../features/auth/domain/repo/auth_remote_data_source_interface.dart'
+    as _i823;
+import '../../features/auth/domain/repo/auth_repo_interface.dart' as _i389;
+import '../../features/auth/domain/usecase/delete_token_usecase.dart' as _i335;
+import '../../features/auth/domain/usecase/get_token_usecase.dart' as _i453;
+import '../../features/auth/domain/usecase/login_usecase.dart' as _i911;
+import '../../features/auth/domain/usecase/register_usecase.dart' as _i769;
+import '../../features/auth/presentation/view_model/cubit/launcher/cubit/launcher_cubit.dart'
+    as _i966;
+import '../../features/auth/presentation/view_model/cubit/login/login_cubit.dart'
+    as _i646;
+import '../../features/auth/presentation/view_model/cubit/register/register_cubit.dart'
+    as _i849;
 import '../../features/cart/data/repo/cart_data_source_imp.dart' as _i615;
 import '../../features/cart/data/repo/cart_repo_impl.dart' as _i234;
 import '../../features/cart/domain/repo/cart_data_source_interface.dart'
@@ -32,7 +56,7 @@ import '../../features/cart/domain/repo/cart_repo_interface.dart' as _i76;
 import '../../features/cart/domain/use_cases/add_to_cart_use_case.dart'
     as _i252;
 import '../../features/cart/domain/use_cases/delete_cart_item_use_case.dart'
-    as _i570;
+    as _i571;
 import '../../features/cart/domain/use_cases/get_cart_use_case.dart' as _i176;
 import '../../features/cart/presentation/view_model/cart_cubit.dart' as _i818;
 import '../../features/category/data/repo/category_data_source_imp.dart'
@@ -114,9 +138,10 @@ import '../../features/search/domain/repo/search_products_by_category_repo_inter
 import '../../features/search/domain/use_case/search_products_by_category_use_case.dart'
     as _i279;
 import '../../features/search/presentation/view_model/bloc/search_products_by_category_bloc.dart'
-    as _i830;
+    as _i832;
 import '../common/favourite/favourite_status_service.dart' as _i384;
 import '../network/dio_module.dart' as _i614;
+import '../storage_helper/secure_storage_helper.dart' as _i510;
 
 extension GetItInjectableX on _i174.GetIt {
   // initializes the registration of main-scope dependencies inside of GetIt
@@ -126,16 +151,10 @@ extension GetItInjectableX on _i174.GetIt {
   }) {
     final gh = _i526.GetItHelper(this, environment, environmentFilter);
     final dioModule = _$DioModule();
-    gh.lazySingleton<_i361.Dio>(() => dioModule.provideDio());
+    gh.factory<_i510.SecureStorageHelper>(() => _i510.SecureStorageHelper());
     gh.lazySingleton<_i437.AppSectionCubit>(() => _i437.AppSectionCubit());
-    gh.factory<_i575.CategoryDataSourceInterface>(
-      () => _i758.CategoryDataSourceImp(gh<_i361.Dio>()),
-    );
-    gh.factory<_i889.CategoryRepoInterface>(
-      () => _i610.CategoryRepoImp(gh<_i575.CategoryDataSourceInterface>()),
-    );
-    gh.factory<_i1034.CartRemoteDataSource>(
-      () => _i615.CartRemoteDataSourceImpl(gh<_i361.Dio>()),
+    gh.factory<_i570.AuthLocalDataSourceInterface>(
+      () => _i830.AuthLocalDataSourceImp(gh<_i510.SecureStorageHelper>()),
     );
     gh.factory<_i289.HelloDataSourceInterface>(
       () => _i474.HelloDataSourceImp(),
@@ -145,6 +164,45 @@ extension GetItInjectableX on _i174.GetIt {
     );
     gh.factory<_i4.OnboardingDataSourceInterface>(
       () => _i180.OnboardingDataSourceImp(),
+    );
+    gh.factory<_i398.OnboardingRepoInterface>(
+      () => _i371.OnboardingRepoImp(
+        onboardingDataSourceInterface: gh<_i4.OnboardingDataSourceInterface>(),
+      ),
+    );
+    gh.lazySingleton<_i361.Dio>(
+      () => dioModule.provideDio(gh<_i510.SecureStorageHelper>()),
+    );
+    gh.factory<_i603.HasVisitedHelloUseCase>(
+      () => _i603.HasVisitedHelloUseCase(gh<_i907.HelloRepoInterface>()),
+    );
+    gh.factory<_i189.MarkHelloAsVisitedUseCase>(
+      () => _i189.MarkHelloAsVisitedUseCase(gh<_i907.HelloRepoInterface>()),
+    );
+    gh.factory<_i380.HelloCubit>(
+      () => _i380.HelloCubit(
+        gh<_i603.HasVisitedHelloUseCase>(),
+        gh<_i189.MarkHelloAsVisitedUseCase>(),
+      ),
+    );
+    gh.factory<_i575.CategoryDataSourceInterface>(
+      () => _i758.CategoryDataSourceImp(gh<_i361.Dio>()),
+    );
+    gh.factory<_i823.AuthRemoteDataSourceInterface>(
+      () => _i489.AuthDataSourceImp(gh<_i361.Dio>()),
+    );
+    gh.factory<_i889.CategoryRepoInterface>(
+      () => _i610.CategoryRepoImp(gh<_i575.CategoryDataSourceInterface>()),
+    );
+    gh.factory<_i1034.CartRemoteDataSource>(
+      () => _i615.CartRemoteDataSourceImpl(gh<_i361.Dio>()),
+    );
+    gh.factory<_i608.IsOnboardingSeenUseCase>(
+      () => _i608.IsOnboardingSeenUseCase(gh<_i398.OnboardingRepoInterface>()),
+    );
+    gh.factory<_i848.SaveOnboardingSeenUseCase>(
+      () =>
+          _i848.SaveOnboardingSeenUseCase(gh<_i398.OnboardingRepoInterface>()),
     );
     gh.factory<_i1029.GetCategoryProductsUseCase>(
       () =>
@@ -162,25 +220,20 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i802.SearchProductsByCategoryDataSourceInterface>(
       () => _i536.SearchProductsByCategoryRemoteDataSourceImpl(gh<_i361.Dio>()),
     );
-    gh.factory<_i398.OnboardingRepoInterface>(
-      () => _i371.OnboardingRepoImp(
-        onboardingDataSourceInterface: gh<_i4.OnboardingDataSourceInterface>(),
-      ),
-    );
-    gh.factory<_i603.HasVisitedHelloUseCase>(
-      () => _i603.HasVisitedHelloUseCase(gh<_i907.HelloRepoInterface>()),
-    );
-    gh.factory<_i189.MarkHelloAsVisitedUseCase>(
-      () => _i189.MarkHelloAsVisitedUseCase(gh<_i907.HelloRepoInterface>()),
-    );
-    gh.factory<_i380.HelloCubit>(
-      () => _i380.HelloCubit(
-        gh<_i603.HasVisitedHelloUseCase>(),
-        gh<_i189.MarkHelloAsVisitedUseCase>(),
-      ),
-    );
     gh.lazySingleton<_i171.FavouriteRepoInterface>(
       () => _i345.FavouriteRepoImpl(gh<_i215.FavouriteDataSourceInterface>()),
+    );
+    gh.factory<_i917.OnboardingCubit>(
+      () => _i917.OnboardingCubit(
+        gh<_i848.SaveOnboardingSeenUseCase>(),
+        gh<_i608.IsOnboardingSeenUseCase>(),
+      ),
+    );
+    gh.factory<_i389.AuthRepoInterface>(
+      () => _i39.AuthRepoImp(
+        gh<_i823.AuthRemoteDataSourceInterface>(),
+        gh<_i570.AuthLocalDataSourceInterface>(),
+      ),
     );
     gh.lazySingleton<_i1027.HomeRepoInterface>(
       () => _i1024.HomeRepoImpl(gh<_i273.HomeDataSourceInterface>()),
@@ -196,18 +249,11 @@ extension GetItInjectableX on _i174.GetIt {
     gh.lazySingleton<_i818.CartCubit>(
       () => _i818.CartCubit(gh<_i76.CartRepoInterface>()),
     );
-    gh.factory<_i608.IsOnboardingSeenUseCase>(
-      () => _i608.IsOnboardingSeenUseCase(gh<_i398.OnboardingRepoInterface>()),
-    );
-    gh.factory<_i848.SaveOnboardingSeenUseCase>(
-      () =>
-          _i848.SaveOnboardingSeenUseCase(gh<_i398.OnboardingRepoInterface>()),
-    );
     gh.factory<_i252.AddToCartUseCase>(
       () => _i252.AddToCartUseCase(gh<_i76.CartRepoInterface>()),
     );
-    gh.factory<_i570.DeleteCartItemUseCase>(
-      () => _i570.DeleteCartItemUseCase(gh<_i76.CartRepoInterface>()),
+    gh.factory<_i571.DeleteCartItemUseCase>(
+      () => _i571.DeleteCartItemUseCase(gh<_i76.CartRepoInterface>()),
     );
     gh.factory<_i176.GetCartUseCase>(
       () => _i176.GetCartUseCase(gh<_i76.CartRepoInterface>()),
@@ -245,11 +291,26 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i384.FavouriteStatusService>(),
       ),
     );
+    gh.factory<_i335.DeleteTokenUseCase>(
+      () => _i335.DeleteTokenUseCase(gh<_i389.AuthRepoInterface>()),
+    );
+    gh.factory<_i453.GetTokenUseCase>(
+      () => _i453.GetTokenUseCase(gh<_i389.AuthRepoInterface>()),
+    );
+    gh.factory<_i911.LoginUsecase>(
+      () => _i911.LoginUsecase(gh<_i389.AuthRepoInterface>()),
+    );
+    gh.factory<_i769.RegisterUseCase>(
+      () => _i769.RegisterUseCase(gh<_i389.AuthRepoInterface>()),
+    );
     gh.factory<_i588.EditUserDataUseCase>(
       () => _i588.EditUserDataUseCase(gh<_i684.AccountRepoInterface>()),
     );
     gh.factory<_i140.GetUserDataUseCase>(
       () => _i140.GetUserDataUseCase(gh<_i684.AccountRepoInterface>()),
+    );
+    gh.factory<_i966.LauncherCubit>(
+      () => _i966.LauncherCubit(gh<_i453.GetTokenUseCase>()),
     );
     gh.factory<_i315.GetCategoriesUseCase>(
       () => _i315.GetCategoriesUseCase(gh<_i1027.HomeRepoInterface>()),
@@ -260,19 +321,19 @@ extension GetItInjectableX on _i174.GetIt {
     gh.factory<_i542.ProductSliderCubit>(
       () => _i542.ProductSliderCubit(gh<_i384.FavouriteStatusService>()),
     );
-    gh.factory<_i917.OnboardingCubit>(
-      () => _i917.OnboardingCubit(
-        gh<_i848.SaveOnboardingSeenUseCase>(),
-        gh<_i608.IsOnboardingSeenUseCase>(),
-      ),
+    gh.factory<_i849.RegisterCubit>(
+      () => _i849.RegisterCubit(gh<_i769.RegisterUseCase>()),
+    );
+    gh.factory<_i646.LoginCubit>(
+      () => _i646.LoginCubit(gh<_i911.LoginUsecase>()),
     );
     gh.factory<_i279.SearchProductsByCategoryUseCase>(
       () => _i279.SearchProductsByCategoryUseCase(
         gh<_i347.SearchProductsByCategoryRepoInterface>(),
       ),
     );
-    gh.factory<_i830.SearchProductsByCategoryBloc>(
-      () => _i830.SearchProductsByCategoryBloc(
+    gh.factory<_i832.SearchProductsByCategoryBloc>(
+      () => _i832.SearchProductsByCategoryBloc(
         gh<_i279.SearchProductsByCategoryUseCase>(),
       ),
     );
@@ -289,6 +350,16 @@ extension GetItInjectableX on _i174.GetIt {
       () => _i803.AccountCubit(
         gh<_i140.GetUserDataUseCase>(),
         gh<_i588.EditUserDataUseCase>(),
+      ),
+    );
+    gh.lazySingleton<_i754.AiAssistantRepoInterface>(
+      () => _i784.AiAssistantRepoImpl(
+        gh<_i279.SearchProductsByCategoryUseCase>(),
+      ),
+    );
+    gh.factory<_i572.GetAiRecommendationsUseCase>(
+      () => _i572.GetAiRecommendationsUseCase(
+        gh<_i754.AiAssistantRepoInterface>(),
       ),
     );
     return this;

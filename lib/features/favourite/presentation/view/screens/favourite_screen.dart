@@ -29,9 +29,9 @@ class FavouriteScreen extends StatelessWidget {
           const SnackBar(content: Text("Removed from favourites")),
         );
       case Error<bool>():
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text(result.messageError)),
-        );
+        ScaffoldMessenger.of(
+          context,
+        ).showSnackBar(SnackBar(content: Text(result.messageError)));
     }
   }
 
@@ -41,7 +41,10 @@ class FavouriteScreen extends StatelessWidget {
       child: Scaffold(
         appBar: AppBar(
           automaticallyImplyLeading: false,
-          title: Text('My Favourite', style: Theme.of(context).textTheme.headlineMedium),
+          title: Text(
+            'My Favourite',
+            style: Theme.of(context).textTheme.headlineMedium,
+          ),
           centerTitle: true,
         ),
         body: BlocBuilder<FavouriteCubit, BaseState<List<ProductItemEntity>>>(
@@ -54,7 +57,9 @@ class FavouriteScreen extends StatelessWidget {
                   padding: AppSpacing.allX2,
                   child: Text(
                     message,
-                    style: TextStyle(color: Theme.of(context).colorScheme.error),
+                    style: TextStyle(
+                      color: Theme.of(context).colorScheme.error,
+                    ),
                   ),
                 ),
               ),
@@ -79,7 +84,8 @@ class FavouriteScreen extends StatelessWidget {
                         Navigator.push(
                           context,
                           MaterialPageRoute(
-                            builder: (_) => ProductDetailsScreen(productId: product.id),
+                            builder: (_) =>
+                                ProductDetailsScreen(productId: product.id),
                           ),
                         );
                       },
@@ -94,9 +100,14 @@ class FavouriteScreen extends StatelessWidget {
                         );
                         ScaffoldMessenger.of(context)
                           ..hideCurrentSnackBar()
-                          ..showSnackBar(const SnackBar(content: Text(AppStrings.addedToCart)));
+                          ..showSnackBar(
+                            const SnackBar(
+                              content: Text(AppStrings.addedToCart),
+                            ),
+                          );
                       },
-                      onFavorite: () => _handleFavouriteTap(context, product.id),
+                      onFavorite: () =>
+                          _handleFavouriteTap(context, product.id),
                     );
                   },
                 );

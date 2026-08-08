@@ -17,4 +17,5 @@ abstract class AppRoutes {
   static const String productByCategoryRoute = "/product-by-category";
   static const String searchProductsByCategoryRoute =
       "/search-products-by-category";
+  static const String aiAssistantRoute = "/ai-shopping-assistant";
 }

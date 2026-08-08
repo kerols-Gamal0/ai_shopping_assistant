@@ -43,10 +43,10 @@ class ProductsSection extends StatelessWidget {
   }
 
   Widget _buildOnSuccessWidget(
-      PaginationState<ProductItemEntity> state,
-      BuildContext context, {
-        required List<ProductItemEntity> products,
-      }) {
+    PaginationState<ProductItemEntity> state,
+    BuildContext context, {
+    required List<ProductItemEntity> products,
+  }) {
     if (products.isEmpty) {
       return Center(
         child: Column(
@@ -93,18 +93,30 @@ class ProductsSection extends StatelessWidget {
                 );
                 ScaffoldMessenger.of(context)
                   ..hideCurrentSnackBar()
-                  ..showSnackBar(const SnackBar(content: Text(AppStrings.addedToCart)));
+                  ..showSnackBar(
+                    const SnackBar(content: Text(AppStrings.addedToCart)),
+                  );
               },
               onFavorite: () async {
-                final result = await context.read<ProductsCubit>().toggleFavorite(product.id);
+                final result = await context
+                    .read<ProductsCubit>()
+                    .toggleFavorite(product.id);
                 if (!context.mounted) return;
                 switch (result) {
                   case Success<bool>():
                     ScaffoldMessenger.of(context).showSnackBar(
-                      SnackBar(content: Text(result.data ? "Added to favourites" : "Removed from favourites")),
+                      SnackBar(
+                        content: Text(
+                          result.data
+                              ? "Added to favourites"
+                              : "Removed from favourites",
+                        ),
+                      ),
                     );
                   case Error<bool>():
-                    ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(result.messageError)));
+                    ScaffoldMessenger.of(context).showSnackBar(
+                      SnackBar(content: Text(result.messageError)),
+                    );
                 }
               },
             );
@@ -119,7 +131,10 @@ class ProductsSection extends StatelessWidget {
     );
   }
 
-  Widget _buildOnFailureWidget(PaginationState<ProductItemEntity> state, BuildContext context) {
+  Widget _buildOnFailureWidget(
+    PaginationState<ProductItemEntity> state,
+    BuildContext context,
+  ) {
     return Center(
       child: Padding(
         padding: AppSpacing.allX2,

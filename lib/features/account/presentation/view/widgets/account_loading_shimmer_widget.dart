@@ -70,9 +70,7 @@ class _ShimmerCircle extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final screenWidth = MediaQuery.sizeOf(context).width;
-    final imageSize = (screenWidth * 0.30)
-        .clamp(96.0, 132.0)
-        .toDouble();
+    final imageSize = (screenWidth * 0.30).clamp(96.0, 132.0).toDouble();
 
     return ClipOval(
       child: Container(
@@ -103,10 +101,7 @@ class _ShimmerBox extends StatelessWidget {
   Widget build(BuildContext context) {
     return ClipRRect(
       borderRadius: BorderRadius.circular(radius),
-      child: Container(
-        height: height,
-        color: AppColors.surface,
-      ).withShimmer(),
+      child: Container(height: height, color: AppColors.surface).withShimmer(),
     );
   }
 }

@@ -76,7 +76,8 @@ class _CategoryScreenState extends State<CategoryScreen> {
                     title: AppStrings.errorOccurred,
                     description: state.errorMessage!,
                     btnText: AppStrings.retry,
-                    press: () => cubit.fetchCategoryProducts(widget.categoryName),
+                    press: () =>
+                        cubit.fetchCategoryProducts(widget.categoryName),
                   ),
                 ),
               ),
@@ -105,7 +106,8 @@ class _CategoryScreenState extends State<CategoryScreen> {
                       title: AppStrings.noProductsFound,
                       description: AppStrings.noProductsFoundDesc,
                       btnText: AppStrings.retry,
-                      press: () => cubit.fetchCategoryProducts(widget.categoryName),
+                      press: () =>
+                          cubit.fetchCategoryProducts(widget.categoryName),
                     ),
                   ],
                 ),
@@ -132,57 +134,59 @@ class _CategoryScreenState extends State<CategoryScreen> {
                       crossAxisSpacing: AppSpacing.x2,
                       mainAxisSpacing: AppSpacing.x2,
                     ),
-                    delegate: SliverChildBuilderDelegate(
-                          (context, index) {
-                        final product = state.items[index];
-                        return ProductCard(
-                          product: product,
-                          onTap: () {
-                            Navigator.push(
-                              context,
-                              MaterialPageRoute(
-                                builder: (_) => ProductDetailsScreen(productId: product.id),
+                    delegate: SliverChildBuilderDelegate((context, index) {
+                      final product = state.items[index];
+                      return ProductCard(
+                        product: product,
+                        onTap: () {
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder: (_) =>
+                                  ProductDetailsScreen(productId: product.id),
+                            ),
+                          );
+                        },
+                        onAddToCart: () {
+                          context.read<CartCubit>().doIntent(
+                            AddToCartEvent(
+                              productId: product.id.toString(),
+                              title: product.title,
+                              price: product.price,
+                              thumbnail: product.thumbnail,
+                            ),
+                          );
+                          ScaffoldMessenger.of(context)
+                            ..hideCurrentSnackBar()
+                            ..showSnackBar(
+                              const SnackBar(
+                                content: Text(AppStrings.addedToCart),
                               ),
                             );
-                          },
-                          onAddToCart: () {
-                            context.read<CartCubit>().doIntent(
-                              AddToCartEvent(
-                                productId: product.id.toString(),
-                                title: product.title,
-                                price: product.price,
-                                thumbnail: product.thumbnail,
-                              ),
-                            );
-                            ScaffoldMessenger.of(context)
-                              ..hideCurrentSnackBar()
-                              ..showSnackBar(const SnackBar(content: Text(AppStrings.addedToCart)));
-                          },
-                          onFavorite: () async {
-                            final result = await cubit.toggleFavorite(product.id);
-                            if (!context.mounted) return;
+                        },
+                        onFavorite: () async {
+                          final result = await cubit.toggleFavorite(product.id);
+                          if (!context.mounted) return;
 
-                            switch (result) {
-                              case Success<bool>():
-                                ScaffoldMessenger.of(context).showSnackBar(
-                                  SnackBar(
-                                    content: Text(
-                                      result.data
-                                          ? "Added to favourites"
-                                          : "Removed from favourites",
-                                    ),
+                          switch (result) {
+                            case Success<bool>():
+                              ScaffoldMessenger.of(context).showSnackBar(
+                                SnackBar(
+                                  content: Text(
+                                    result.data
+                                        ? "Added to favourites"
+                                        : "Removed from favourites",
                                   ),
-                                );
-                              case Error<bool>():
-                                ScaffoldMessenger.of(context).showSnackBar(
-                                  SnackBar(content: Text(result.messageError)),
-                                );
-                            }
-                          },
-                        );
-                      },
-                      childCount: state.items.length,
-                    ),
+                                ),
+                              );
+                            case Error<bool>():
+                              ScaffoldMessenger.of(context).showSnackBar(
+                                SnackBar(content: Text(result.messageError)),
+                              );
+                          }
+                        },
+                      );
+                    }, childCount: state.items.length),
                   ),
                 ),
 
@@ -196,7 +200,9 @@ class _CategoryScreenState extends State<CategoryScreen> {
                         child: Container(
                           height: 60,
                           width: double.infinity,
-                          margin: EdgeInsets.symmetric(horizontal: AppSpacing.x2),
+                          margin: EdgeInsets.symmetric(
+                            horizontal: AppSpacing.x2,
+                          ),
                           decoration: BoxDecoration(
                             color: AppColors.surface,
                             borderRadius: BorderRadius.circular(AppSpacing.x1),
@@ -206,16 +212,17 @@ class _CategoryScreenState extends State<CategoryScreen> {
                     ),
                   ),
 
-                if (!state.isLoadingMore && state.hasReachedMax && state.currentPage > 1)
+                if (!state.isLoadingMore &&
+                    state.hasReachedMax &&
+                    state.currentPage > 1)
                   SliverToBoxAdapter(
                     child: Padding(
                       padding: EdgeInsets.symmetric(vertical: AppSpacing.x2),
                       child: Center(
                         child: Text(
                           "No more products",
-                          style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                            color: AppColors.disabled,
-                          ),
+                          style: Theme.of(context).textTheme.bodySmall
+                              ?.copyWith(color: AppColors.disabled),
                         ),
                       ),
                     ),

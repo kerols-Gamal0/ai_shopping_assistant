@@ -17,7 +17,7 @@ class CategoryCubit extends PaginatedCubit<ProductItemEntity> {
   String? _categoryName;
 
   CategoryCubit(this.getCategoryProductsUseCase, this._favouriteStatusService)
-      : super(pageSize: ApiConstants.pageLimit);
+    : super(pageSize: ApiConstants.pageLimit);
 
   void fetchCategoryProducts(String categoryName) {
     if (_categoryName != categoryName) {
@@ -50,11 +50,15 @@ class CategoryCubit extends PaginatedCubit<ProductItemEntity> {
     }
   }
 
-  List<ProductItemEntity> _applyFavouriteStatus(List<ProductItemEntity> products) {
+  List<ProductItemEntity> _applyFavouriteStatus(
+    List<ProductItemEntity> products,
+  ) {
     return products
-        .map((product) => product.copyWith(
-      isFavorite: _favouriteStatusService.isFavourite(product.id),
-    ))
+        .map(
+          (product) => product.copyWith(
+            isFavorite: _favouriteStatusService.isFavourite(product.id),
+          ),
+        )
         .toList();
   }
 
@@ -75,7 +79,10 @@ class CategoryCubit extends PaginatedCubit<ProductItemEntity> {
         updateFavoriteStatus(productId, result.data);
 
         if (serviceLocator.isRegistered<ProductsCubit>()) {
-          serviceLocator<ProductsCubit>().updateFavoriteStatus(productId, result.data);
+          serviceLocator<ProductsCubit>().updateFavoriteStatus(
+            productId,
+            result.data,
+          );
         }
 
         if (serviceLocator.isRegistered<FavouriteCubit>()) {
